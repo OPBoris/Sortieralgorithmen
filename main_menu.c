@@ -40,7 +40,18 @@ int main() {
 
         // Unos korisničkog izbora
         printf("Input choice: ");
-        scanf("%d", &choice);
+        /* Checking what scanf read. Left unchecked, a letter stays in the buffer and
+           "choice" keeps its old value, so the menu prints itself forever. */
+        if (scanf("%d", &choice) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) { }
+            if (ch == EOF) {
+                printf("\nInput ended.\n");
+                return 0;
+            }
+            printf("Please enter a number from the list.\n");
+            continue;
+        }
 
         switch (choice) {
             case 1:

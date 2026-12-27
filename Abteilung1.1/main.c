@@ -37,7 +37,12 @@ int main() {
         printf("q - Quick Sort\n");
         printf("e - Exit\n");
         printf("Enter a selection: \n");
-        scanf(" %c", &sortChoice);
+        /* On end of input scanf leaves sortChoice untouched, it never becomes 'e'
+           and the menu repeats without end. */
+        if (scanf(" %c", &sortChoice) != 1) {
+            printf("\nInput ended.\n");
+            break;
+        }
 
         if (sortChoice == 'e') {
             break; // Exit the loop if 'e' is chosen

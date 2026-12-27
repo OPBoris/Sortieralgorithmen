@@ -1,0 +1,19 @@
+# Binaries and objects
+*.exe
+*.o
+*.obj
+mainmenu
+Abteilung1.*/main
+
+# CLion / JetBrains
+.idea/
+*.iml
+
+# Doxygen output
+doxygen_log.txt
+html/
+latex/
+
+# OS
+.DS_Store
+Thumbs.db

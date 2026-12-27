@@ -102,7 +102,17 @@ int partition(int arr[], int low, int high, bool ascending) {
  * @param ascending Sort order: true for ascending, false for descending.
  */
 void quickSort(int arr[], int low, int high, bool ascending) {
-    int* stack = (int*)malloc((high - low + 1) * sizeof(int));
+    ///< Nothing to sort. Without this the allocation below is zero bytes and the two
+    ///< pushes that follow write past the end of it.
+    if (low >= high) {
+        return;
+    }
+
+    int* stack = (int*)malloc((size_t)(high - low + 1) * sizeof(int));
+    if (stack == NULL) {
+        fprintf(stderr, "Speicher konnte nicht reserviert werden.\n");
+        return;
+    }
     int top = -1; ///< Initialize stack pointer to -1 (empty stack)
 
     ///< Push the initial low and high indices onto the stack
@@ -168,13 +178,26 @@ bool alreadyExist(int arr[], int size, int number) {
 }
 
 /**
+ * @brief Returns a random value in the range -32768 .. 32767.
+ *
+ * The C standard only guarantees RAND_MAX to be at least 32767, and on Windows it is
+ * exactly that. A single rand() there never exceeds 32767, so "rand() % 65536 - 32768"
+ * yields only negative values and covers half of the intended range. Two draws are
+ * combined to produce the full 16 bits.
+ */
+static int randomValue(void) {
+    int value = (rand() & 0x7FFF) | ((rand() & 0x1) << 15);
+    return value - 32768;
+}
+
+/**
  * @brief Generates an ascending array of integers.
  *
  * @param arr Pointer to the array.
  * @param size Number of elements to generate.
  */
 void getAscendingArray(int *arr, int size) {
-    arr[0] = (rand() % 65536) - 32768;
+    arr[0] = randomValue();
     for (int i = 1; i < size; i++) {
         arr[i] = arr[i - 1] + 1;
     }
@@ -187,7 +210,7 @@ void getAscendingArray(int *arr, int size) {
  * @param size Number of elements to generate.
  */
 void getDescendingArray(int *arr, int size) {
-    arr[0] = (rand() % 65536) - 32768;
+    arr[0] = randomValue();
     for (int i = 1; i < size; i++) {
         arr[i] = arr[i - 1] - 1;
     }
@@ -203,7 +226,7 @@ void getArray(int arr[], int size) {
     for (int i = 0; i < size; i++) {
         int randomNumber;
         do {
-            randomNumber = (rand() % 65536) - 32768;
+            randomNumber = randomValue();
         } while (alreadyExist(arr, i, randomNumber));
         arr[i] = randomNumber;
     }

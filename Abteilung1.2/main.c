@@ -34,6 +34,10 @@ int main(void) {
         bubbleSort(copy, size, true);
         clock_t end = clock();
         times[i][0][0] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         bubbleSort(copy, size, false);
         end = clock();
@@ -45,6 +49,10 @@ int main(void) {
         quickSort(copy, 0, size - 1, true);
         end = clock();
         times[i][0][2] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         quickSort(copy, 0, size - 1, false);
         end = clock();
@@ -56,6 +64,10 @@ int main(void) {
         insertionSort(copy, size, true);
         end = clock();
         times[i][0][4] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         insertionSort(copy, size, false);
         end = clock();
@@ -70,6 +82,10 @@ int main(void) {
         bubbleSort(copy, size, true);
         end = clock();
         times[i][1][0] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         bubbleSort(copy, size, false);
         end = clock();
@@ -81,6 +97,10 @@ int main(void) {
         quickSort(copy, 0, size - 1, true);
         end = clock();
         times[i][1][2] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         quickSort(copy, 0, size - 1, false);
         end = clock();
@@ -92,6 +112,10 @@ int main(void) {
         insertionSort(copy, size, true);
         end = clock();
         times[i][1][4] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         insertionSort(copy, size, false);
         end = clock();
@@ -106,6 +130,10 @@ int main(void) {
         bubbleSort(copy, size, true);
         end = clock();
         times[i][2][0] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         bubbleSort(copy, size, false);
         end = clock();
@@ -117,6 +145,10 @@ int main(void) {
         quickSort(copy, 0, size - 1, true);
         end = clock();
         times[i][2][2] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         quickSort(copy, 0, size - 1, false);
         end = clock();
@@ -128,6 +160,10 @@ int main(void) {
         insertionSort(copy, size, true);
         end = clock();
         times[i][2][4] = ((double)(end - start)) / CLOCKS_PER_SEC;
+        /* The ascending run above left "copy" sorted. Without restoring it the
+           descending measurement would time a sorted input, not the one the table
+           is labelled with. */
+        copyArray(original, copy, size);
         start = clock();
         insertionSort(copy, size, false);
         end = clock();

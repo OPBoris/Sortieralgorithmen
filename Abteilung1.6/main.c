@@ -5,7 +5,6 @@
 
 int main(){
     int size = 32768;
-    int arr[size];
     srand(time(0));
     double times[1][4];
 
@@ -19,7 +18,11 @@ int main(){
         return 1;
     }
 
-    getArray(arr, size);
+    /* Filling "original". It used to fill a separate local array while the custom
+       sort below was measured on "original", which was never written to - so the
+       two algorithms were not sorting the same data, and one of them was sorting
+       uninitialised memory. */
+    getArray(original, size);
 
     // Variable to control whether the test is run again
     int runAgain = 1;
@@ -35,6 +38,8 @@ int main(){
         quickSort(copy, 0, size - 1, true);
         clock_t end = clock();
         times[0][0] = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+        copyArray(original, copy, size);
         start = clock();
         quickSort(copy, 0, size - 1, false);
         end = clock();
@@ -46,18 +51,23 @@ int main(){
 
         copyArray(original, copy, size);
         start = clock();
-        qsort(arr, size, sizeof(int), compareAscending);
+        qsort(copy, size, sizeof(int), compareAscending);
         end = clock();
         times[0][2] = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+        copyArray(original, copy, size);
         start = clock();
-        qsort(arr, size, sizeof(int), compareDescending);
+        qsort(copy, size, sizeof(int), compareDescending);
         end = clock();
         times[0][3] = ((double)(end - start)) / CLOCKS_PER_SEC;
 
         printTable1(times, size);
 
         printf("\nDo you want to run test once again with the same array? (1 - Yes, 0 - No): ");
-        scanf("%d", &runAgain);
+        if (scanf("%d", &runAgain) != 1) {
+            printf("\nInput ended.\n");
+            break;
+        }
     }
 
     // Free dynamically allocated memory to avoid memory leaks
